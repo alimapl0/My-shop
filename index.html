@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRIKER — Football Jerseys & Kits</title>
+  <meta name="description" content="STRIKER is a football jersey shop. Shop club kits, national team jerseys, retro shirts and training gear.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("striker-theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>Free shipping over $75</span>
+      <span class="topbar__dot">•</span>
+      <span>30-day easy returns</span>
+      <span class="topbar__dot">•</span>
+      <span>New season drop is live</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo" aria-label="STRIKER home">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M18 2 4 18h10l-2 12 16-18H18L18 2Z" fill="currentColor"/>
+        </svg>
+        <span>STRIKER</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav" aria-label="Main menu">
+        <a href="index.html" class="nav__link nav__link--active">Home</a>
+        <a href="catalogue.html" class="nav__link">Catalogue</a>
+        <a href="index.html#new" class="nav__link">New drop</a>
+        <a href="index.html#sale" class="nav__link nav__link--sale">Sale</a>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between dark and light theme">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="account-area" id="account-area">
+          <a href="login.html" class="account">Login</a>
+        </div>
+        <a href="#" class="cart" aria-label="Cart, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 8h12l1.2 12H4.8L6 8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          </svg>
+          <span class="cart__count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__bar"></span>26/27 season kits</p>
+          <h1 class="hero__title">WEAR YOUR<br>COLORS<span class="text-volt">.</span></h1>
+          <p class="hero__lead">Official-feel football jerseys for match days, away days and everything in between. Club kits, national team shirts and retro classics.</p>
+          <div class="hero__actions">
+            <a href="#jerseys" class="btn btn--volt">Shop all jerseys</a>
+            <a href="#new" class="btn btn--ghost">See the new drop</a>
+          </div>
+          <ul class="hero__stats">
+            <li><strong>120+</strong><span>teams</span></li>
+            <li><strong>4.9/5</strong><span>10k reviews</span></li>
+            <li><strong>48h</strong><span>fast delivery</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__ghost" aria-hidden="true">26/27</div>
+          <div class="hero__card">
+            <img src="assets/jersey-black.png" alt="Volt Strike black jersey with neon green details" width="1184" height="880">
+          </div>
+          <span class="pill pill--volt hero__badge">New drop</span>
+          <div class="hero__tag">
+            <span class="hero__tag-label">Featured kit</span>
+            <strong>Volt Strike</strong>
+            <span class="hero__tag-price">$94.99</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Shop by category</p>
+            <h2 class="section-title">FIND YOUR KIT</h2>
+          </div>
+          <a href="#jerseys" class="link-more">Browse everything <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="cat-grid">
+          <a href="#jerseys" class="cat cat--volt">
+            <span class="cat__num">01</span>
+            <div>
+              <h3 class="cat__name">CLUB JERSEYS</h3>
+              <p class="cat__text">Home and away kits</p>
+            </div>
+            <span class="cat__arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="#jerseys" class="cat">
+            <span class="cat__num">02</span>
+            <div>
+              <h3 class="cat__name">NATIONAL TEAMS</h3>
+              <p class="cat__text">Support your country</p>
+            </div>
+            <span class="cat__arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="#jerseys" class="cat">
+            <span class="cat__num">03</span>
+            <div>
+              <h3 class="cat__name">RETRO KITS</h3>
+              <p class="cat__text">Classics from the past</p>
+            </div>
+            <span class="cat__arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="#jerseys" class="cat cat--dark">
+            <span class="cat__num">04</span>
+            <div>
+              <h3 class="cat__name">TRAINING GEAR</h3>
+              <p class="cat__text">Train like a pro</p>
+            </div>
+            <span class="cat__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="jerseys">
+      <div class="container">
+        <div class="section-head" id="new">
+          <div>
+            <p class="kicker">Fresh for the season</p>
+            <h2 class="section-title">NEW DROP 26/27</h2>
+          </div>
+          <ul class="filters" aria-label="Kit types">
+            <li><a href="#jerseys" class="filters__item filters__item--on">All</a></li>
+            <li><a href="#jerseys" class="filters__item">Club</a></li>
+            <li><a href="#jerseys" class="filters__item">National</a></li>
+            <li><a href="#jerseys" class="filters__item">Retro</a></li>
+          </ul>
+        </div>
+
+        <div class="product-grid">
+
+          <article class="product">
+            <div class="product__media">
+              <img src="assets/jersey-red.png" alt="Crimson Stripes red and white striped home jersey" width="1184" height="880">
+              <span class="pill pill--dark product__badge">New</span>
+              <button type="button" class="product__fav" aria-label="Save Crimson Stripes Home Kit">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 20s-7-4.6-7-9.6A4 4 0 0 1 12 7.7a4 4 0 0 1 7 2.7c0 5-7 9.6-7 9.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="product__info">
+              <p class="product__meta">Club · Home kit</p>
+              <h3 class="product__name">CRIMSON STRIPES HOME KIT</h3>
+              <div class="product__rating" aria-label="Rating 4.9 out of 5">
+                <span class="stars" aria-hidden="true">★★★★★</span> <span>4.9 (214)</span>
+              </div>
+              <div class="product__bottom">
+                <div class="product__price">
+                  <span class="price">$89.99</span>
+                  <span class="price price--old">$119.99</span>
+                </div>
+                <button type="button" class="btn btn--cart">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product__media">
+              <img src="assets/jersey-black.png" alt="Volt Strike black jersey with neon green zigzag pattern" width="1184" height="880">
+              <span class="pill pill--volt product__badge">Hot</span>
+              <button type="button" class="product__fav" aria-label="Save Volt Strike 26/27">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 20s-7-4.6-7-9.6A4 4 0 0 1 12 7.7a4 4 0 0 1 7 2.7c0 5-7 9.6-7 9.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="product__info">
+              <p class="product__meta">Club · Home kit</p>
+              <h3 class="product__name">VOLT STRIKE 26/27</h3>
+              <div class="product__rating" aria-label="Rating 5.0 out of 5">
+                <span class="stars" aria-hidden="true">★★★★★</span> <span>5.0 (389)</span>
+              </div>
+              <div class="product__bottom">
+                <div class="product__price">
+                  <span class="price">$94.99</span>
+                </div>
+                <button type="button" class="btn btn--cart">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" id="sale">
+            <div class="product__media">
+              <img src="assets/jersey-navy.png" alt="Midnight Sash navy jersey with orange diagonal stripe" width="1184" height="880">
+              <span class="pill pill--sale product__badge">-20%</span>
+              <button type="button" class="product__fav" aria-label="Save Midnight Sash Away Kit">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 20s-7-4.6-7-9.6A4 4 0 0 1 12 7.7a4 4 0 0 1 7 2.7c0 5-7 9.6-7 9.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="product__info">
+              <p class="product__meta">Club · Away kit</p>
+              <h3 class="product__name">MIDNIGHT SASH AWAY KIT</h3>
+              <div class="product__rating" aria-label="Rating 4.8 out of 5">
+                <span class="stars" aria-hidden="true">★★★★★</span> <span>4.8 (156)</span>
+              </div>
+              <div class="product__bottom">
+                <div class="product__price">
+                  <span class="price">$84.99</span>
+                  <span class="price price--old">$109.99</span>
+                </div>
+                <button type="button" class="btn btn--cart">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product__media">
+              <img src="assets/jersey-sky.png" alt="Sky Blue home jersey with white collar and trim" width="1184" height="880">
+              <button type="button" class="product__fav" aria-label="Save Sky Blue Home Classic">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 20s-7-4.6-7-9.6A4 4 0 0 1 12 7.7a4 4 0 0 1 7 2.7c0 5-7 9.6-7 9.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="product__info">
+              <p class="product__meta">Club · Home kit</p>
+              <h3 class="product__name">SKY BLUE HOME CLASSIC</h3>
+              <div class="product__rating" aria-label="Rating 4.7 out of 5">
+                <span class="stars" aria-hidden="true">★★★★★</span> <span>4.7 (98)</span>
+              </div>
+              <div class="product__bottom">
+                <div class="product__price">
+                  <span class="price">$79.99</span>
+                </div>
+                <button type="button" class="btn btn--cart">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product__media">
+              <img src="assets/jersey-retro.png" alt="Golden Era retro cream jersey with gold trim" width="1184" height="880">
+              <span class="pill pill--dark product__badge">Limited</span>
+              <button type="button" class="product__fav" aria-label="Save Golden Era Retro '86">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 20s-7-4.6-7-9.6A4 4 0 0 1 12 7.7a4 4 0 0 1 7 2.7c0 5-7 9.6-7 9.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="product__info">
+              <p class="product__meta">Retro · 1986 edition</p>
+              <h3 class="product__name">GOLDEN ERA RETRO '86</h3>
+              <div class="product__rating" aria-label="Rating 4.9 out of 5">
+                <span class="stars" aria-hidden="true">★★★★★</span> <span>4.9 (127)</span>
+              </div>
+              <div class="product__bottom">
+                <div class="product__price">
+                  <span class="price">$99.99</span>
+                </div>
+                <button type="button" class="btn btn--cart">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product__media">
+              <img src="assets/jersey-yellow.png" alt="Solar Blackout yellow jersey with black stripes" width="1184" height="880">
+              <span class="pill pill--sale product__badge">-15%</span>
+              <button type="button" class="product__fav" aria-label="Save Solar Blackout Away Kit">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 20s-7-4.6-7-9.6A4 4 0 0 1 12 7.7a4 4 0 0 1 7 2.7c0 5-7 9.6-7 9.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="product__info">
+              <p class="product__meta">Club · Away kit</p>
+              <h3 class="product__name">SOLAR BLACKOUT AWAY KIT</h3>
+              <div class="product__rating" aria-label="Rating 4.8 out of 5">
+                <span class="stars" aria-hidden="true">★★★★★</span> <span>4.8 (203)</span>
+              </div>
+              <div class="product__bottom">
+                <div class="product__price">
+                  <span class="price">$84.99</span>
+                  <span class="price price--old">$99.99</span>
+                </div>
+                <button type="button" class="btn btn--cart">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Promo banner -->
+    <section class="promo">
+      <div class="container promo__inner">
+        <div>
+          <p class="kicker kicker--dark">Midseason sale</p>
+          <h2 class="promo__title">UP TO 40% OFF<br>LAST SEASON KITS</h2>
+        </div>
+        <a href="#jerseys" class="btn btn--dark">Shop the sale</a>
+      </div>
+    </section>
+
+    <!-- Perks -->
+    <section class="perks">
+      <div class="container perks__grid">
+        <div class="perk">
+          <span class="perk__icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="7" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/>
+              <circle cx="17" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </span>
+          <div>
+            <h3 class="perk__title">FAST SHIPPING</h3>
+            <p class="perk__text">Free delivery on all orders over $75.</p>
+          </div>
+        </div>
+        <div class="perk">
+          <span class="perk__icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 5 6v5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div>
+            <h3 class="perk__title">QUALITY CHECK</h3>
+            <p class="perk__text">Breathable fabric and strong stitched badges.</p>
+          </div>
+        </div>
+        <div class="perk">
+          <span class="perk__icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9h13l3 3-3 3H4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M4 9V5m0 14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div>
+            <h3 class="perk__title">30-DAY RETURNS</h3>
+            <p class="perk__text">Wrong size? Send it back. It is easy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="logo logo--footer">
+          <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M18 2 4 18h10l-2 12 16-18H18L18 2Z" fill="currentColor"/>
+          </svg>
+          <span>STRIKER</span>
+        </a>
+        <p class="footer__text">Football jerseys for the fans in the stands and the players on the pitch.</p>
+        <form class="newsletter">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input id="newsletter-email" type="email" placeholder="Your email" required>
+          <button type="submit" class="btn btn--volt">Join</button>
+        </form>
+      </div>
+
+      <div class="footer__col">
+        <h3 class="footer__head">Shop</h3>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="index.html#jerseys">New drop</a>
+        <a href="index.html#sale">Sale</a>
+        <a href="login.html">Login</a>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__head">Help</h3>
+        <a href="#">Size guide</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__head">Follow</h3>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 STRIKER. All rights reserved.</span>
+      <span>Made for the fans.</span>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

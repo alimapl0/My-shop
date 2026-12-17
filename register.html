@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — STRIKER Football Jerseys</title>
+  <meta name="description" content="Create your STRIKER account.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("striker-theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>Free shipping over $75</span>
+      <span class="topbar__dot">•</span>
+      <span>30-day easy returns</span>
+      <span class="topbar__dot">•</span>
+      <span>New season drop is live</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="STRIKER home">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M18 2 4 18h10l-2 12 16-18H18L18 2Z" fill="currentColor"/>
+        </svg>
+        <span>STRIKER</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav" aria-label="Main menu">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="catalogue.html" class="nav__link">Catalogue</a>
+        <a href="index.html#new" class="nav__link">New drop</a>
+        <a href="index.html#sale" class="nav__link nav__link--sale">Sale</a>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between dark and light theme">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="account-area" id="account-area">
+          <a href="login.html" class="account">Login</a>
+        </div>
+        <a href="#" class="cart" aria-label="Cart, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 8h12l1.2 12H4.8L6 8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          </svg>
+          <span class="cart__count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page hero -->
+    <section class="page-hero">
+      <div class="container">
+        <p class="page-hero__crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Register</span></p>
+        <h1 class="page-hero__title">JOIN THE <span class="text-volt">STANDS</span></h1>
+        <p class="page-hero__lead">Create your free STRIKER account in less than a minute.</p>
+      </div>
+      <div class="page-hero__ghost" aria-hidden="true">12</div>
+    </section>
+
+    <!-- Auth -->
+    <section class="auth">
+      <div class="container">
+        <div class="auth__wrap">
+          <div class="auth__panel">
+            <div class="auth__panel-ghost" aria-hidden="true">90'</div>
+            <h2 class="auth__panel-title">NEW SEASON.<br>NEW <span class="text-volt">KIT.</span><br>NEW ACCOUNT.</h2>
+            <ul class="auth__panel-list">
+              <li>It is free and takes one minute</li>
+              <li>Your name is saved for your orders</li>
+              <li>Log in on any page of the shop</li>
+            </ul>
+          </div>
+
+          <div class="auth__card">
+            <h2 class="auth__title">REGISTER</h2>
+            <p class="auth__sub">Fill in the form to make your account.</p>
+
+            <form id="register-form" novalidate>
+              <div class="field">
+                <label for="reg-name">Name</label>
+                <input id="reg-name" name="name" type="text" placeholder="Alex Fan" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="reg-email">Email</label>
+                <input id="reg-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="reg-password">Password</label>
+                <input id="reg-password" name="password" type="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required>
+              </div>
+              <div class="field">
+                <label for="reg-confirm">Repeat password</label>
+                <input id="reg-confirm" name="confirm" type="password" placeholder="Same password again" autocomplete="new-password" minlength="6" required>
+              </div>
+              <p class="form-msg" id="register-msg" role="alert"></p>
+              <button type="submit" class="btn btn--volt auth__submit" id="register-submit">Create account</button>
+            </form>
+
+            <p class="auth__alt">Already have an account? <a href="login.html">Log in</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="logo logo--footer">
+          <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M18 2 4 18h10l-2 12 16-18H18L18 2Z" fill="currentColor"/>
+          </svg>
+          <span>STRIKER</span>
+        </a>
+        <p class="footer__text">Football jerseys for the fans in the stands and the players on the pitch.</p>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__head">Shop</h3>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="index.html#jerseys">New drop</a>
+        <a href="index.html#sale">Sale</a>
+        <a href="login.html">Login</a>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__head">Help</h3>
+        <a href="#">Size guide</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__head">Follow</h3>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 STRIKER. All rights reserved.</span>
+      <span>Made for the fans.</span>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

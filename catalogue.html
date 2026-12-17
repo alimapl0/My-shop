@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue — STRIKER Football Jerseys</title>
+  <meta name="description" content="All football jerseys in the STRIKER shop. Search by team or kit and sort by price.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("striker-theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>Free shipping over $75</span>
+      <span class="topbar__dot">•</span>
+      <span>30-day easy returns</span>
+      <span class="topbar__dot">•</span>
+      <span>New season drop is live</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="STRIKER home">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M18 2 4 18h10l-2 12 16-18H18L18 2Z" fill="currentColor"/>
+        </svg>
+        <span>STRIKER</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav" aria-label="Main menu">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="catalogue.html" class="nav__link nav__link--active">Catalogue</a>
+        <a href="index.html#new" class="nav__link">New drop</a>
+        <a href="index.html#sale" class="nav__link nav__link--sale">Sale</a>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between dark and light theme">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="account-area" id="account-area">
+          <a href="login.html" class="account">Login</a>
+        </div>
+        <a href="#" class="cart" aria-label="Cart, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 8h12l1.2 12H4.8L6 8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          </svg>
+          <span class="cart__count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page hero -->
+    <section class="page-hero">
+      <div class="container">
+        <p class="page-hero__crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Catalogue</span></p>
+        <h1 class="page-hero__title">THE <span class="text-volt">CATALOGUE</span></h1>
+        <p class="page-hero__lead">Every kit in the shop, in one place. Search by team or jersey name and sort by price.</p>
+      </div>
+      <div class="page-hero__ghost" aria-hidden="true">KITS</div>
+    </section>
+
+    <!-- Catalogue -->
+    <section class="catalogue">
+      <div class="container">
+        <div class="toolbar">
+          <div class="toolbar__field">
+            <label class="toolbar__label" for="cat-search">Search</label>
+            <input id="cat-search" type="search" placeholder="Search a team or kit, for example Volt" autocomplete="off">
+          </div>
+          <div class="toolbar__field">
+            <label class="toolbar__label" for="cat-team">Team</label>
+            <select id="cat-team">
+              <option value="">All teams</option>
+            </select>
+          </div>
+          <div class="toolbar__field">
+            <label class="toolbar__label" for="cat-sort">Sort by</label>
+            <select id="cat-sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="result-line" id="cat-count" aria-live="polite">Loading jerseys…</p>
+        <div class="product-grid" id="catalogue-grid"></div>
+        <div class="empty" id="cat-empty" hidden>
+          <strong>NO JERSEYS FOUND</strong>
+          Try another search word or choose all teams.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="logo logo--footer">
+          <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M18 2 4 18h10l-2 12 16-18H18L18 2Z" fill="currentColor"/>
+          </svg>
+          <span>STRIKER</span>
+        </a>
+        <p class="footer__text">Football jerseys for the fans in the stands and the players on the pitch.</p>
+        <form class="newsletter">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input id="newsletter-email" type="email" placeholder="Your email" required>
+          <button type="submit" class="btn btn--volt">Join</button>
+        </form>
+      </div>
+
+      <div class="footer__col">
+        <h3 class="footer__head">Shop</h3>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="index.html#jerseys">New drop</a>
+        <a href="index.html#sale">Sale</a>
+        <a href="login.html">Login</a>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__head">Help</h3>
+        <a href="#">Size guide</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer__col">
+        <h3 class="footer__head">Follow</h3>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 STRIKER. All rights reserved.</span>
+      <span>Made for the fans.</span>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
